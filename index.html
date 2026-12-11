@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aventura de Viagem</title>
+
+    <style>
+        body {
+            background-color: #4caf50;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 30px;
+            color: #222;
+        }
+
+        h1 {
+            color: white;
+        }
+
+        .quadrado {
+            background-color: white;
+            width: 80%;
+            max-width: 450px;
+            margin: 25px auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        button {
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #1b5e20;
+        }
+
+        #etapa2, #final {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🌴 Aventura de Viagem 🌴</h1>
+    <p>Prepare-se para escolher seu próximo destino!</p>
+
+    <div class="quadrado" id="inicio">
+        <h2>Bem-vindo à aventura!</h2>
+        <p>Você está pronto para viajar?</p>
+        <button onclick="comecar()">Sim, vamos lá!</button>
+    </div>
+
+    <div class="quadrado" id="etapa1" style="display:none;">
+        <h2>Onde você quer ir?</h2>
+
+        <button onclick="escolher('Pernambuco')">Pernambuco</button>
+        <button onclick="escolher('São Paulo')">São Paulo</button>
+    </div>
+
+    <div class="quadrado" id="etapa2">
+        <h2 id="pergunta"></h2>
+        <div id="opcoes"></div>
+    </div>
+
+    <div class="quadrado" id="final">
+        <h2>🎉 Viagem concluída! 🎉</h2>
+        <p id="resultado"></p>
+        <h3>Pronto! Sua viagem foi sucedida com sucesso!</h3>
+        <p>Espero que tenha gostado! ❤️</p>
+        <button onclick="location.reload()">Começar novamente</button>
+    </div>
+
+    <script>
+        function comecar() {
+            document.getElementById("inicio").style.display = "none";
+            document.getElementById("etapa1").style.display = "block";
+        }
+
+        function escolher(lugar) {
+            document.getElementById("etapa1").style.display = "none";
+            document.getElementById("etapa2").style.display = "block";
+
+            let pergunta = document.getElementById("pergunta");
+            let opcoes = document.getElementById("opcoes");
+
+            if (lugar === "Pernambuco") {
+                pergunta.innerText = "Onde você quer ir em Pernambuco?";
+
+                opcoes.innerHTML = `
+                    <button onclick="finalizar('Porto de Galinhas - Pernambuco')">
+                        Porto de Galinhas
+                    </button>
+
+                    <button onclick="finalizar('Fernando de Noronha - Pernambuco')">
+                        Fernando de Noronha
+                    </button>
+                `;
+            }
+
+            if (lugar === "São Paulo") {
+                pergunta.innerText = "Onde você quer ir em São Paulo?";
+
+                opcoes.innerHTML = `
+                    <button onclick="finalizar('Estádio Nubank Parque - São Paulo')">
+                        Estádio Nubank Parque
+                    </button>
+
+                    <button onclick="finalizar('Morumbis - São Paulo')">
+                        Morumbis
+                    </button>
+                `;
+            }
+        }
+
+        function finalizar(destino) {
+            document.getElementById("etapa2").style.display = "none";
+            document.getElementById("final").style.display = "block";
+
+            document.getElementById("resultado").innerText =
+                "Seu destino escolhido foi: " + destino + "!";
+        }
+    </script>
+
+</body>
+</html>
